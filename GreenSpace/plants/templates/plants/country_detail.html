@@ -1,0 +1,62 @@
+
+{% extends 'main/base.html' %}
+
+{% block title %}{{ country.name }} | Planteer{% endblock %}
+
+{% block content %}
+
+<section class="section">
+    <div class="container">
+
+        <!-- Country Header -->
+        <div class="section-header">
+            <div>
+                <h1 class="section-title">
+                    {% if country.flag %}
+                        <img
+                            src="{{ country.flag.url }}"
+                            alt="{{ country.name }} flag"
+                            class="country-flag"
+                            style="width: 40px; height: 27px; object-fit: cover;"
+                        >
+                    {% endif %}
+                    {{ country.name }}
+                </h1>
+
+                <p class="text-muted">
+                    Explore plants native to {{ country.name }}
+                </p>
+            </div>
+
+            <a href="{% url 'all_plants' %}" class="btn btn-outline">
+                ← All Plants
+            </a>
+        </div>
+
+        <!-- Plants Grid -->
+        <div class="grid">
+
+            {% for plant in plants %}
+                {% include 'plants/plant_card.html' %}
+            {% empty %}
+
+                <div class="empty-state">
+                    <h3>No Plants Found</h3>
+
+                    <p class="text-muted">
+                        There are no plants associated with this country yet.
+                    </p>
+
+                    <a href="{% url 'all_plants' %}" class="btn btn-primary">
+                        Explore All Plants
+                    </a>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

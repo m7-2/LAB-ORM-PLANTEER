@@ -57,6 +57,32 @@
                 <input type="file" name="image" class="form-control" accept="image/*">
             </div>
 
+            <!-- Native Countries -->
+            <div class="form-group">
+                <label>Native Countries</label>
+
+                <div class="countries-checkboxes">
+                    {% for country in countries %}
+                        <label class="country-checkbox">
+                            <input
+                                type="checkbox"
+                                name="countries"
+                                value="{{ country.id }}"
+                            >
+
+                            {% if country.flag %}
+                                <img src="{{ country.flag.url }}"
+                                     alt="{{ country.name }} flag">
+                            {% endif %}
+
+                            <span>{{ country.name }}</span>
+                        </label>
+                    {% empty %}
+                        <p>No countries available.</p>
+                    {% endfor %}
+                </div>
+            </div>
+
             <div class="form-group">
                 <label>
                     <input type="checkbox" name="is_edible">

@@ -57,13 +57,44 @@
 
             <div class="form-group">
                 <label>Plant Image</label>
+
                 {% if plant.image %}
                     <p>Current image:</p>
                     <img src="{{ plant.image.url }}" alt="{{ plant.name }}"
                          width="150">
                 {% endif %}
+
                 <input type="file" name="image" class="form-control"
                        accept="image/*">
+            </div>
+
+            <!-- Native Countries -->
+            <div class="form-group">
+                <label>Native Countries</label>
+
+                <div class="countries-checkboxes">
+                    {% for country in countries %}
+                        <label class="country-checkbox">
+
+                            <input
+                                type="checkbox"
+                                name="countries"
+                                value="{{ country.id }}"
+                                {% if country in plant.countries.all %}checked{% endif %}
+                            >
+
+                            {% if country.flag %}
+                                <img src="{{ country.flag.url }}"
+                                     alt="{{ country.name }} flag">
+                            {% endif %}
+
+                            <span>{{ country.name }}</span>
+
+                        </label>
+                    {% empty %}
+                        <p>No countries available.</p>
+                    {% endfor %}
+                </div>
             </div>
 
             <div class="form-group">

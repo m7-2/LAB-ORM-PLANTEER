@@ -692,3 +692,86 @@ input[type="checkbox"] {
     text-align: center;
     padding: 50px 20px;
 }
+.plant-countries {
+    margin: 15px 0;
+}
+
+.country-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+.country-flag {
+    width: 25px;
+    height: 18px;
+    object-fit: cover;
+    border-radius: 3px;
+}
+.country-link {
+    text-decoration: none;
+    color: var(--text);
+    width: fit-content;
+    transition: 0.2s;
+}
+
+.country-link:hover {
+    color: var(--primary);
+    transform: translateX(4px);
+}
+
+.plant-countries h3 {
+    margin-bottom: 12px;
+}
+.plant-card .plant-countries .country-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    width: fit-content;
+}
+
+.plant-card .plant-countries .country-item .country-flag {
+    width: 30px !important;
+    height: 20px !important;
+    object-fit: cover;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.plant-card .plant-countries .country-item span {
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.countries-checkboxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.country-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.country-checkbox input {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.country-checkbox img {
+    width: 28px;
+    height: 19px;
+    object-fit: cover;
+    border-radius: 3px;
+}

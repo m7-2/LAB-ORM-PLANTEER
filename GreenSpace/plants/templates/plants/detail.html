@@ -15,7 +15,6 @@
 
         <div class="detail-card">
 
-            <!-- Plant Image -->
             {% if plant.image %}
                 <img
                     src="{{ plant.image.url }}"
@@ -28,7 +27,6 @@
                 </div>
             {% endif %}
 
-            <!-- Plant Information -->
             <div class="detail-info">
 
                 <h1>{{ plant.name }}</h1>
@@ -61,30 +59,56 @@
                     <div class="info-item">
                         <strong>Edible</strong>
                         <span>
-                            {% if plant.is_edible %}
-                                Yes
-                            {% else %}
-                                No
-                            {% endif %}
+                            {% if plant.is_edible %}Yes{% else %}No{% endif %}
                         </span>
                     </div>
+
+                </div>
+
+                <!-- Native Countries -->
+                <div class="plant-countries">
+
+                    <h3>Native Countries</h3>
+
+                    {% for country in plant.countries.all %}
+
+                        <a
+                            href="{% url 'country_detail' country.id %}"
+                            class="country-item country-link"
+                        >
+
+                            {% if country.flag %}
+                                <img
+                                    src="{{ country.flag.url }}"
+                                    alt="{{ country.name }} flag"
+                                    class="country-flag"
+                                >
+                            {% endif %}
+
+                            <span>{{ country.name }}</span>
+
+                        </a>
+
+                    {% empty %}
+
+                        <p class="text-muted">
+                            No countries added yet.
+                        </p>
+
+                    {% endfor %}
 
                 </div>
 
                 <!-- Edit and Delete -->
                 <div class="btn-group">
 
-                    <a
-                        href="{% url 'update_plant' plant.id %}"
-                        class="btn btn-primary"
-                    >
+                    <a href="{% url 'update_plant' plant.id %}"
+                       class="btn btn-primary">
                         Edit Plant
                     </a>
 
-                    <a
-                        href="{% url 'delete_plant' plant.id %}"
-                        class="btn btn-danger"
-                    >
+                    <a href="{% url 'delete_plant' plant.id %}"
+                       class="btn btn-danger">
                         Delete Plant
                     </a>
 
@@ -108,7 +132,6 @@
             Share your thoughts about this plant.
         </p>
 
-        <!-- Add Comment Form -->
         <div class="form-container">
 
             <form method="POST">
@@ -116,7 +139,6 @@
 
                 <div class="form-group">
                     <label>Your Name</label>
-
                     <input
                         type="text"
                         name="full_name"
@@ -128,7 +150,6 @@
 
                 <div class="form-group">
                     <label>Your Comment</label>
-
                     <textarea
                         name="content"
                         class="form-control"
@@ -146,21 +167,16 @@
 
         </div>
 
-        <!-- Display Comments -->
         <div class="comments-list">
 
             {% for comment in comments %}
 
                 <div class="comment-card">
-
                     <h3>{{ comment.full_name }}</h3>
-
                     <p>{{ comment.content }}</p>
-
                     <small>
                         {{ comment.created_at|date:"F d, Y" }}
                     </small>
-
                 </div>
 
             {% empty %}
@@ -182,10 +198,8 @@
     <div class="container">
 
         <div class="section-header">
-
             <div>
                 <h2 class="section-title">Similar Plants</h2>
-
                 <p class="text-muted">
                     Discover more plants you may like.
                 </p>
@@ -194,7 +208,6 @@
             <a href="{% url 'all_plants' %}" class="more-link">
                 Explore All Plants →
             </a>
-
         </div>
 
         <div class="grid">
@@ -203,7 +216,6 @@
 
                 <div class="plant-card">
 
-                    <!-- Plant Image -->
                     {% if related.image %}
                         <img
                             src="{{ related.image.url }}"
@@ -228,10 +240,8 @@
                             {{ related.get_category_display }}
                         </span>
 
-                        <a
-                            href="{% url 'plant_detail' related.id %}"
-                            class="plant-link"
-                        >
+                        <a href="{% url 'plant_detail' related.id %}"
+                           class="plant-link">
                             View Details →
                         </a>
 

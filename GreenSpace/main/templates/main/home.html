@@ -49,35 +49,11 @@
 
 <div class="grid">
 
-    {% for plant in plants %}
-
-        <div class="plant-card">
-
-            {% if plant.image %}
-                <img src="{{ plant.image.url }}" alt="{{ plant.name }}">
-            {% else %}
-                <div class="plant-placeholder">🌿</div>
-            {% endif %}
-
-            <h3>{{ plant.name }}</h3>
-
-            <p>{{ plant.description|truncatewords:10 }}</p>
-
-            <span>{{ plant.category }}</span>
-
-            <a href="/plants/{{ plant.id }}/detail/" class="plant-link">
-                View Details →
-            </a>
-
-        </div>
-
-    {% empty %}
-
-        <p class="text-muted">
-            No plants available yet. Add your first plant!
-        </p>
-
-    {% endfor %}
+{% for plant in plants %}
+    {% include 'plants/plant_card.html' %}
+{% empty %}
+    <p>No plants found.</p>
+{% endfor %}
 
 </div>
 
